@@ -30,6 +30,7 @@ namespace interface_adapters.Controllers.v1
             var computerTypesDto = computerTypes
                 .Select(ct => new ComputerTypeReadDto
                 {
+                    id_computer_type = ct.GetId().ToString(),
                     Name = ct.GetName()
                 }).ToList();
 

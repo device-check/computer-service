@@ -35,6 +35,7 @@ namespace interface_adapters.Controllers.v1
             var campus = await _getCampusUseCase.ExecuteAsync(page, pageSize);
             var campusReadDto = campus.Select(c => new CampusReadDto
             {
+                id_campus = c.GetId().ToString(),
                 Name = c.GetName()
             }).ToList();
 
@@ -66,6 +67,7 @@ namespace interface_adapters.Controllers.v1
 
             var campusReadDto = new CampusReadDto
             {
+                id_campus = campus.GetId().ToString(),
                 Name = campus.GetName()
             };
 
@@ -92,6 +94,7 @@ namespace interface_adapters.Controllers.v1
             await _addCampusUseCase.ExecuteAsync(campus);
             var campusReadDto = new CampusReadDto
             {
+                id_campus = campus.GetId().ToString(),
                 Name = campus.GetName()
             };
 

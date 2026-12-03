@@ -4,6 +4,7 @@ namespace interface_adapters.Dtos.Computer
 {
     public class ComputerReadDto
     {
+        public string id_computer { get; set; }
         public string ComputerMacAddress { get; set; }
         public string ComputerIpv4Address { get; set; }
         public string ComputerPowerStatus { get; set; }

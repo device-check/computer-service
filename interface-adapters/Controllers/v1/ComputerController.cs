@@ -37,16 +37,27 @@ namespace interface_adapters.Controllers.v1
             var computers = await _getComputerUseCase.ExecuteAsync(page, pageSize);
             var computersReadDto = computers.Select(c => new ComputerReadDto
             {
+                id_computer = c.GetId().ToString(),
                 ComputerIpv4Address = c.GetIpv4Address().ToString(),
                 ComputerMacAddress = c.GetMacAddress().ToString(),
                 ComputerPowerStatus = c.GetPowerStatus().GetStatus(),
                 ComputerType = c.GetComputerType().GetName(),
                 ComputerPhysicalLocation = new()
                 {
-                    Campus = new() { Name = c.GetComputerPhysicalLocation().GetCampus().GetName() },
-                    Building = new() { Name = c.GetComputerPhysicalLocation().GetBuilding().GetName() },
+                    id_computer_physical_location = c.GetComputerPhysicalLocation().GetId().ToString(),
+                    Campus = new() { 
+                        id_campus = c.GetComputerPhysicalLocation().GetCampus().GetId().ToString(), 
+                        Name = c.GetComputerPhysicalLocation().GetCampus().GetName() 
+                    },
+                    Building = new() { 
+                        id_building = c.GetComputerPhysicalLocation().GetBuilding().GetId().ToString(),
+                        Name = c.GetComputerPhysicalLocation().GetBuilding().GetName() 
+                    },
                     Floor = c.GetComputerPhysicalLocation().GetFloor(),
-                    Room = new() { Name = c.GetComputerPhysicalLocation().GetRoom().GetName() }
+                    Room = new() { 
+                        id_room = c.GetComputerPhysicalLocation().GetRoom().GetId().ToString(),
+                        Name = c.GetComputerPhysicalLocation().GetRoom().GetName() 
+                    }
                 }
             }).ToList();
 
@@ -84,10 +95,20 @@ namespace interface_adapters.Controllers.v1
                 ComputerPowerStatus = computer.GetPowerStatus().GetStatus(),
                 ComputerPhysicalLocation = new()
                 {
-                    Campus = new() { Name = computer.GetComputerPhysicalLocation().GetCampus().GetName() },
-                    Building = new() { Name = computer.GetComputerPhysicalLocation().GetBuilding().GetName() },
+                    id_computer_physical_location = computer.GetComputerPhysicalLocation().GetId().ToString(),
+                    Campus = new() {
+                        id_campus = computer.GetComputerPhysicalLocation().GetCampus().GetId().ToString(),
+                        Name = computer.GetComputerPhysicalLocation().GetCampus().GetName()
+                    },
+                    Building = new() {
+                        id_building = computer.GetComputerPhysicalLocation().GetBuilding().GetId().ToString(),
+                        Name = computer.GetComputerPhysicalLocation().GetBuilding().GetName() 
+                    },
                     Floor = computer.GetComputerPhysicalLocation().GetFloor(),
-                    Room = new() { Name = computer.GetComputerPhysicalLocation().GetRoom().GetName() }
+                    Room = new() {
+                        id_room = computer.GetComputerPhysicalLocation().GetRoom().GetId().ToString(),
+                        Name = computer.GetComputerPhysicalLocation().GetRoom().GetName() 
+                    }
                 }
             };
 

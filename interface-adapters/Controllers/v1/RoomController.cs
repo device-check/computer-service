@@ -36,6 +36,7 @@ namespace interface_adapters.Controllers.v1
             var rooms = await _getRoomUseCase.ExecuteAsync(page, pageSize);
             var roomsDto = rooms.Select(r => new RoomReadDto
             {
+                id_room = r.GetId().ToString(),
                 Name = r.GetName()
             }).ToList();
 
@@ -65,7 +66,10 @@ namespace interface_adapters.Controllers.v1
             if (room is null)
                 return NotFound();
 
-            var roomDto = new RoomReadDto { Name = room.GetName() };
+            var roomDto = new RoomReadDto { 
+                id_room = room.GetId().ToString(), 
+                Name = room.GetName() 
+            };
 
             return Ok(new ApiResponse<RoomReadDto>
             {
@@ -90,6 +94,7 @@ namespace interface_adapters.Controllers.v1
             await _addRoomUseCase.ExecuteAsync(room);
             var roomReadDto = new RoomReadDto
             {
+                id_room = room.GetId().ToString(),
                 Name = room.GetName()
             };
 

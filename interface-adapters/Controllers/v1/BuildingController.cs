@@ -35,6 +35,7 @@ namespace interface_adapters.Controllers.v1
             var buildings = await _getBuildingUseCase.ExecuteAsync(page, pageSize);
             var buildingsDto = buildings.Select(b => new BuildingReadDto
             {
+                id_building = b.GetId().ToString(),
                 Name = b.GetName()
             });
 
@@ -66,6 +67,7 @@ namespace interface_adapters.Controllers.v1
 
             var buildingDto = new BuildingReadDto
             {
+                id_building = building.GetId().ToString(),
                 Name = building.GetName()
             };
 
@@ -92,6 +94,7 @@ namespace interface_adapters.Controllers.v1
             await _addBuildingUseCase.ExecuteAsync(building);
             var buildingReadDto = new BuildingReadDto
             {
+                id_building = building.GetId().ToString(),
                 Name = building.GetName()
             };
 

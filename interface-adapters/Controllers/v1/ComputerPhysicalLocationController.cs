@@ -42,10 +42,20 @@ namespace interface_adapters.Controllers.v1
             var computerPhysicalLocationsDto = computerPhysicalLocations
                 .Select(cpl => new ComputerPhysicalLocationReadDto
                 {
-                    Campus = new() { Name = cpl.GetCampus().GetName() },
-                    Building = new() { Name = cpl.GetBuilding().GetName() },
+                    id_computer_physical_location = cpl.GetId().ToString(),
+                    Campus = new() { 
+                        id_campus = cpl.GetCampus().GetId().ToString(), 
+                        Name = cpl.GetCampus().GetName() 
+                    },
+                    Building = new() { 
+                        id_building = cpl.GetBuilding().GetId().ToString(), 
+                        Name = cpl.GetBuilding().GetName() 
+                    },
                     Floor = cpl.GetFloor(),
-                    Room = new() { Name = cpl.GetRoom().GetName() }
+                    Room = new() { 
+                        id_room = cpl.GetRoom().GetId().ToString(), 
+                        Name = cpl.GetRoom().GetName() 
+                    }
                 }).ToList();
 
             int computerPhysicalLocationCount = await _getComputerPhysicalLocationCountUseCase.ExecuteAsync();
@@ -76,10 +86,23 @@ namespace interface_adapters.Controllers.v1
 
             var computerPhysicalLocationDto = new ComputerPhysicalLocationReadDto
             {
-                Campus = new() { Name = computerPhysicalLocation.GetCampus().GetName() },
-                Building = new() { Name = computerPhysicalLocation.GetBuilding().GetName() },
+                id_computer_physical_location = computerPhysicalLocation.GetId().ToString(),
+                Campus = new()
+                {
+                    id_campus = computerPhysicalLocation.GetCampus().GetId().ToString(),
+                    Name = computerPhysicalLocation.GetCampus().GetName()
+                },
+                Building = new()
+                {
+                    id_building = computerPhysicalLocation.GetBuilding().GetId().ToString(),
+                    Name = computerPhysicalLocation.GetBuilding().GetName()
+                },
                 Floor = computerPhysicalLocation.GetFloor(),
-                Room = new() { Name = computerPhysicalLocation.GetRoom().GetName() }
+                Room = new()
+                {
+                    id_room = computerPhysicalLocation.GetRoom().GetId().ToString(),
+                    Name = computerPhysicalLocation.GetRoom().GetName()
+                }
             };
 
             return Ok(new ApiResponse<ComputerPhysicalLocationReadDto>
@@ -111,10 +134,23 @@ namespace interface_adapters.Controllers.v1
             computerPhysicalLocation = await _getComputerPhysicalLocationUseCase.ExecuteAsync(computerPhysicalLocation.GetId());
             var computerPhysicalLocationReadDto = new ComputerPhysicalLocationReadDto
             {
-                Campus = new() { Name = computerPhysicalLocation.GetCampus().GetName() },
-                Building = new() { Name = computerPhysicalLocation.GetBuilding().GetName() },
+                id_computer_physical_location = computerPhysicalLocation.GetId().ToString(),
+                Campus = new()
+                {
+                    id_campus = computerPhysicalLocation.GetCampus().GetId().ToString(),
+                    Name = computerPhysicalLocation.GetCampus().GetName()
+                },
+                Building = new()
+                {
+                    id_building = computerPhysicalLocation.GetBuilding().GetId().ToString(),
+                    Name = computerPhysicalLocation.GetBuilding().GetName()
+                },
                 Floor = computerPhysicalLocation.GetFloor(),
-                Room = new() { Name = computerPhysicalLocation.GetRoom().GetName() }
+                Room = new()
+                {
+                    id_room = computerPhysicalLocation.GetRoom().GetId().ToString(),
+                    Name = computerPhysicalLocation.GetRoom().GetName()
+                }
             };
 
             return CreatedAtRoute(

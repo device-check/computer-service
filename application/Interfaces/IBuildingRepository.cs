@@ -10,5 +10,7 @@ namespace application.Interfaces
         Task<List<Building>> GetAsync(int page, int pageSize);
         Task<Building?> GetByIdAsync(Guid id);
         Task UpdateAsync(Guid id, Building buildingModified);
+        Task<bool> AlreadyExistsAsync(string buildingName);
+        Task<bool> AlreadyExistsAsync(Guid id);
     }
 }

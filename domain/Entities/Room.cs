@@ -1,4 +1,5 @@
-﻿using shared_kernel.Exceptions.DomainLayerExceptions;
+﻿using domain.Exceptions;
+using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace domain.Entities
 {
@@ -30,7 +31,7 @@ namespace domain.Entities
         {
             // Pré-contract
             if (string.IsNullOrEmpty(roomName))
-                throw new DomainLayerException("Room name cannot be null or empty.");
+                throw new BusinessRuleViolationException("Nome da sala não pode ser vazio ou nulo.");
 
             // Domain constraint
             string roomNameUpperCase = roomName.Trim().ToUpper();

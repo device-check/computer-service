@@ -16,13 +16,21 @@ namespace infrastructure.Repositories
         }
 
         public async Task AddAsync(Building building)
-        {
-            // pre-contract
-            if (building is null)
-                throw new InfrastructureLayerException("Cannot add a null building");
-
+        {            
             await _context.Building.AddAsync(building);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> AlreadyExistsAsync(string buildingName)
+        {
+            return await _context.Building
+                .AnyAsync(b => EF.Property<string>(b, "_buildingName") == buildingName);
+        }
+
+        public async Task<bool> AlreadyExistsAsync(Guid id)
+        {
+            return await _context.Building
+                .AnyAsync(b => EF.Property<Guid>(b, "id_building") == id);
         }
 
         public async Task<int> CountAsync()
@@ -31,11 +39,7 @@ namespace infrastructure.Repositories
         }
 
         public async Task DeleteAsync(Building building)
-        {
-            // pre-contract
-            if (building is null)
-                throw new InfrastructureLayerException("Cannot delete a null building.");
-
+        {          
             _context.Building.Remove(building);
             await _context.SaveChangesAsync();
         }

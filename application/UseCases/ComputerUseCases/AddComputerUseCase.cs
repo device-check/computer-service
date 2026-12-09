@@ -1,6 +1,8 @@
-﻿using application.Interfaces;
+﻿using application.Exceptions;
+using application.Interfaces;
 using domain.Entities;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
+using System.Net.NetworkInformation;
 
 namespace application.UseCases.ComputerUseCases
 {
@@ -17,9 +19,16 @@ namespace application.UseCases.ComputerUseCases
         {
             // Pré-contract
             if (computer is null)
-                throw new ApplicationLayerException("For adding action, computer cannot be null");
+                throw new ApplicationLayerException("O caso de uso de adição de um computador recebeu null como parâmetro.");
+            if (await AlreadyExistsAsync(computer.GetMacAddress()))
+                throw new DuplicateEntityException($"O computador com o endereço mac: {computer.GetMacAddress()} já existe.");
 
             await _computerRepository.AddAsync(computer);            
+        }
+
+        public async Task<bool> AlreadyExistsAsync(PhysicalAddress computerMacAddress)
+        {
+            return await _computerRepository.AlreadyExistsAsync(computerMacAddress);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using application.Interfaces;
+﻿using application.Exceptions;
+using application.Interfaces;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 
 namespace application.UseCases.ComputerPhysicalLocationUseCases
@@ -23,7 +24,7 @@ namespace application.UseCases.ComputerPhysicalLocationUseCases
 
             if (id == Guid.Empty)
                 throw new ApplicationLayerException(
-                    "Computer Physical Location ID cannot be empty.");
+                    "O caso de uso de atualizar uma localização física recebeu um ID vazio.");
 
             if (
                 id_campus is null &&
@@ -31,12 +32,18 @@ namespace application.UseCases.ComputerPhysicalLocationUseCases
                 floorNumber is null &&
                 id_room is null
             )
-                throw new ApplicationLayerException(
-                    "At least one attribute must be provided for updating the physical location.");
+                throw new InvalidInputException(
+                    "Pelo menos um dos campos devem ser preenchidos.");
 
+            if (await NotExistsAsync(id))
+                throw new EntityNotFoundException("Esta localização física não foi encontrada para ser atualizada.");
 
             await _computerPhysicalLocationRepository.UpdateAsync(id, id_campus, id_building, floorNumber, id_room);
         }
 
+        public async Task<bool> NotExistsAsync(Guid id_computer_physical_location)
+        {
+            return !await _computerPhysicalLocationRepository.AlreadyExistsAsync(id_computer_physical_location);
+        }
     }
 }

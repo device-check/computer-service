@@ -15,6 +15,11 @@ namespace tests.Helpers
             return Task.CompletedTask;
         }
 
+        public Task<bool> AlreadyExistsAsync(string buildingName)
+        {
+            return Task.FromResult(true);
+        }
+
         public async Task<int> CountAsync()
         {
             return 0;

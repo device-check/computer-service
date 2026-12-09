@@ -27,7 +27,7 @@ namespace tests.Helpers
             return Task.CompletedTask;
         }
 
-        public Task<bool> ExistsAsync(Computer computer)
+        public Task<bool> AlreadyExistsAsync(Computer computer)
         {
             return Task.FromResult(false);
         }

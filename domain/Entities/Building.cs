@@ -1,4 +1,5 @@
-﻿using shared_kernel.Exceptions.DomainLayerExceptions;
+﻿using domain.Exceptions;
+using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace domain.Entities
 {
@@ -31,7 +32,7 @@ namespace domain.Entities
         {
             // Pré-Contract
             if (string.IsNullOrEmpty(buildingName))
-                throw new DomainLayerException("Building name cannot be null or empty.");
+                throw new BusinessRuleViolationException("Nome do bloco não pode ser vázio ou nulo.");
 
             // Domain constraint
             string buildingNameUpperCase = buildingName.Trim().ToUpper();

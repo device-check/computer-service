@@ -1,4 +1,5 @@
-﻿using application.Interfaces;
+﻿using application.Exceptions;
+using application.Interfaces;
 using domain.Entities;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 
@@ -17,9 +18,9 @@ namespace application.UseCases.BuildingUseCases
         {
             // pre-contract
             if (page == 0 || page < 0)
-                throw new ApplicationLayerException("Page number must be greater than zero.");
+                throw new InvalidInputException("Número da página deve ser maior que zero.");
             if (pageSize == 0 || pageSize < 0)
-                throw new ApplicationLayerException("Page size number must be greater than zero.");
+                throw new InvalidInputException("Tamanho da página deve ser maior que zero.");
 
             return await _buildingRepository.GetAsync(page, pageSize);
         }
@@ -28,7 +29,7 @@ namespace application.UseCases.BuildingUseCases
         {
             // pré-contract
             if (id == Guid.Empty)
-                throw new ApplicationLayerException("Building id must be valid.");
+                throw new ApplicationLayerException("O caso de uso de buscar um bloco por ID recebeu null como parâmetro.");
 
             return await _buildingRepository.GetByIdAsync(id);
         }

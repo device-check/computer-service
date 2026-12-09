@@ -33,26 +33,19 @@ namespace infrastructure.Repositories
             return await _context.Computer.CountAsync(); 
         }
 
-        public async Task DeleteAsync(Computer computer)
+        public async Task DeleteAsync(Guid id_computer)
         {
-            // Pré-contract
-            if (computer is null)
-                throw new InfrastructureLayerException("Computer cannot be null to be deleted.");
+            var computer = _context.Computer
+                .First(c => EF.Property<Guid>(c, "id_computer") == id_computer);
 
             _context.Computer.Remove(computer);
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> ExistsAsync(Computer computer)
-        {
-            // Pré-contract
-            if (computer is null)
-                throw new InfrastructureLayerException("Computer cannot be null to check existence.");
-
-            bool computerWasFounded = await _context.Computer
-                .AnyAsync(c => EF.Property<PhysicalAddress>(c, "_computerMacAddress") == computer.GetMacAddress());
-
-            return computerWasFounded;
+        public async Task<bool> AlreadyExistsAsync(PhysicalAddress computerMacAddress)
+        {           
+            return await _context.Computer
+                .AnyAsync(c => EF.Property<PhysicalAddress>(c, "_computerMacAddress") == computerMacAddress);            
         }
 
         public Task<List<Computer>> GetAsync(int page, int pageSize)
@@ -120,6 +113,12 @@ namespace infrastructure.Repositories
                 computerIpv4Address: computerIpv4Address);
 
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> AlreadyExistsAsync(Guid id_computer)
+        {
+            return await _context.Computer
+                .AnyAsync(c => EF.Property<Guid>(c, "id_computer") == id_computer);
         }
     }
 }

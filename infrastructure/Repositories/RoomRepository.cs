@@ -25,6 +25,12 @@ namespace infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public async Task<bool> AlreadyExistsAsync(string roomName)
+        {
+            return await _context.Room
+                .AnyAsync(r => EF.Property<string>(r, "_roomName") == roomName);
+        }
+
         public async Task<int> CountAsync()
         {
             return await _context.Room.CountAsync();

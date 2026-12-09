@@ -1,4 +1,5 @@
-﻿using shared_kernel.Exceptions.DomainLayerExceptions;
+﻿using domain.Exceptions;
+using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace domain.Entities
 {
@@ -31,7 +32,7 @@ namespace domain.Entities
         {
             // Pré-contract           
             if (string.IsNullOrEmpty(campusName))
-                throw new DomainLayerException($"Campus name cannot be null or empty.");
+                throw new BusinessRuleViolationException("Nome do campus não pode ser vazio ou nulo.");
 
             // Domain constraint
             string campusNameUpperCase = campusName.Trim().ToUpper();

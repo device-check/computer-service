@@ -6,6 +6,7 @@ using application.UseCases.ComputerTypeUseCases;
 using application.UseCases.ComputerUseCases;
 using application.UseCases.RoomUseCases;
 using Asp.Versioning;
+using dependency_injection.ErrorHandling;
 using infrastructure.Data;
 using infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +18,13 @@ namespace dependency_injection
 {
     public static class InjectionExtensionMethod
     {
+        public static IServiceCollection AddExceptionHandlerConfig(this IServiceCollection serviceCollection)
+        {
+            serviceCollection.AddProblemDetails();
+            serviceCollection.AddExceptionHandler<GlobalExceptionHandler>();
+
+            return serviceCollection;
+        }
 
         public static IServiceCollection AddApplicationLayerDependencies(this IServiceCollection serviceCollection)
         {

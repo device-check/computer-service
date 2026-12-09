@@ -1,4 +1,5 @@
-﻿using shared_kernel.Exceptions.DomainLayerExceptions;
+﻿using domain.Exceptions;
+using shared_kernel.Exceptions.DomainLayerExceptions;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
@@ -77,8 +78,8 @@ namespace domain.Entities
         private void SetIdComputerType(Guid idComputerType)
         {
             // Pré-contract
-            if (Guid.Empty == idComputerType)
-                throw new DomainLayerException($"The computer must be linked a valid ID Computer Type.");
+            if (Guid.Empty == idComputerType)                
+                throw new BusinessRuleViolationException("O ID do tipo do computador está vazio.");
 
             id_computer_type = idComputerType;
         }
@@ -86,8 +87,8 @@ namespace domain.Entities
         private void SetIdSupport(Guid idSupport)
         {
             // Pré-contract
-            if (Guid.Empty == idSupport)
-                throw new DomainLayerException($"The computer must be linked a valid ID Support.");
+            if (Guid.Empty == idSupport)                
+                throw new BusinessRuleViolationException("O ID do suporte está vazio.");
 
             id_support = idSupport;
         }
@@ -95,8 +96,8 @@ namespace domain.Entities
         public void SetIdComputerPhysicalLocation(Guid idComputerPhysicalLocation)
         {
             // Pré-contract
-            if (Guid.Empty == idComputerPhysicalLocation)
-                throw new DomainLayerException($"The computer must be linked a valid ID Physical Location.");
+            if (Guid.Empty == idComputerPhysicalLocation)                
+                throw new BusinessRuleViolationException("O ID da localização física do computador está vazio.");
 
             id_computer_physical_location = idComputerPhysicalLocation;
         }
@@ -106,18 +107,13 @@ namespace domain.Entities
         {
             // Pré-contract
             if (ipAddress is null)
-                throw new DomainLayerException($"{nameof(_computerIpv4Address)} cannot be null.");
+                throw new BusinessRuleViolationException("Endereço IP não pode ser nulo.");
             if (ipAddress.AddressFamily != AddressFamily.InterNetwork)
-                throw new DomainLayerException($"{nameof(_computerIpv4Address)} must be an IPv4 address.");
+                throw new BusinessRuleViolationException("O endereço IP deve ser do tipo IPV4.");
             if (IPAddress.IsLoopback(ipAddress))
-                throw new DomainLayerException($"{nameof(_computerIpv4Address)} cannot be a loopback address.");
+                throw new BusinessRuleViolationException("O endereço IP é loopback.");
             if (ipAddress.Equals(IPAddress.Any))
-                throw new DomainLayerException($"{nameof(_computerIpv4Address)} cannot be 0.0.0.0.");
-            //const string ipv4Pattern = @"^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$";
-            //if (!Regex.IsMatch(ipAddress.ToString(), ipv4Pattern))
-            //    throw new DomainLayerException(
-            //        $"{nameof(_computerIpv4Address)} must be a valid IPv4 address in dotted decimal notation.");
-
+                throw new BusinessRuleViolationException("O endereço IP não pode ser 0.0.0.0");
 
             _computerIpv4Address = ipAddress;
         }
@@ -126,10 +122,10 @@ namespace domain.Entities
         {
             // Pré-contract
             if (physicalAddress is null)
-                throw new DomainLayerException($"{nameof(_computerMacAddress)} cannot be null.");
+                throw new BusinessRuleViolationException("Endereço mac não pode ser nulo.");
 
             if (physicalAddress.GetAddressBytes().Length != 6)
-                throw new DomainLayerException($"{nameof(_computerMacAddress)} must contain exactly 6 bytes.");
+                throw new BusinessRuleViolationException("Endereço mac deve ter tamanho de 6 bytes.");
 
             _computerMacAddress = physicalAddress;
         }
@@ -138,7 +134,7 @@ namespace domain.Entities
         {
             // Pré-contract
             if (Guid.Empty == id_computer_power_status)
-                throw new DomainLayerException("The computer must be linked a valid ID computer power status.");
+                throw new BusinessRuleViolationException("ID do status de energia do computador está vazio.");
 
             this.id_computer_power_status = id_computer_power_status;
         }

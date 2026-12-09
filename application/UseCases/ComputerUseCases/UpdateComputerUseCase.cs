@@ -1,4 +1,5 @@
-﻿using application.Interfaces;
+﻿using application.Exceptions;
+using application.Interfaces;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -27,7 +28,7 @@ namespace application.UseCases.ComputerUseCases
 
             if (id == Guid.Empty)
                 throw new ApplicationLayerException(
-                    "Computer ID cannot be empty.");
+                    "O caso de uso de atualizar um computador recebeu um ID vazio.");
 
             if (
                 id_support is null &&
@@ -37,8 +38,11 @@ namespace application.UseCases.ComputerUseCases
                 computerMacAddress is null &&
                 computerIpv4Address is null
             )
-                throw new ApplicationLayerException(
-                    "At least one attribute must be provided for updating the computer.");
+                throw new InvalidInputException(
+                    "Pelo menos um campo deve ser preenchido.");
+
+            if (await NotExistsAsync(id))
+                throw new EntityNotFoundException("Este computador não foi encontrado para ser atualizado.");
 
             await _computerRepository.UpdateAsync(
                 id,
@@ -49,6 +53,11 @@ namespace application.UseCases.ComputerUseCases
                 computerMacAddress,
                 computerIpv4Address);
 
-        }        
+        }
+        
+        public async Task<bool> NotExistsAsync(Guid id_computer)
+        {
+            return !await _computerRepository.AlreadyExistsAsync(id_computer);
+        }
     }
 }

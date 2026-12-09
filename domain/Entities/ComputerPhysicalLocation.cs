@@ -1,4 +1,5 @@
-﻿using shared_kernel.Exceptions.DomainLayerExceptions;
+﻿using domain.Exceptions;
+using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace domain.Entities
 {
@@ -55,7 +56,7 @@ namespace domain.Entities
         {
             // Pré-contract
             if (Guid.Empty == idCampus)
-                throw new DomainLayerException($"Campus id must be valid.");
+                throw new BusinessRuleViolationException("ID do campus está vazio.");
 
             id_campus = idCampus;
         }
@@ -64,7 +65,7 @@ namespace domain.Entities
         {
             // Pré-contract
             if (Guid.Empty == idBuilding)
-                throw new DomainLayerException($"Building id must be valid.");
+                throw new BusinessRuleViolationException("ID do bloco está vazio.");
 
             id_building = idBuilding;
         }
@@ -73,7 +74,7 @@ namespace domain.Entities
         {
             // Pré-contract
             if (Guid.Empty == idRoom)
-                throw new DomainLayerException($"Room id must be valid.");
+                throw new BusinessRuleViolationException("ID da sala está vazio.");
 
             id_room = idRoom;
         }

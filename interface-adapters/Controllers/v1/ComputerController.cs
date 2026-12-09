@@ -172,9 +172,9 @@ namespace interface_adapters.Controllers.v1
         }
 
         [HttpDelete("{id:Guid}")]
-        public async Task<ActionResult> DeleteAsync([FromQuery] Guid id_computer)
+        public async Task<ActionResult> DeleteAsync(Guid id)
         {
-            await _deleteComputerUseCase.ExecuteAsync(id_computer);
+            await _deleteComputerUseCase.ExecuteAsync(id);
 
             return NoContent();
         }

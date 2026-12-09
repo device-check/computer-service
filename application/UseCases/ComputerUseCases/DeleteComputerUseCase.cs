@@ -1,4 +1,5 @@
-﻿using application.Interfaces;
+﻿using application.Exceptions;
+using application.Interfaces;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 
 namespace application.UseCases.ComputerUseCases
@@ -16,16 +17,16 @@ namespace application.UseCases.ComputerUseCases
         {
             // Pré-contract            
             if (Guid.Empty == id_computer)
-                throw new ApplicationLayerException("Id computer cannot be null to be deleted.");           
-            var computer = await _computerRepository.GetByIdAsync(id_computer);
-            if (computer is null)
-                throw new ApplicationLayerException("Computer not founded to be deleted.");
+                throw new ApplicationLayerException("O caso de uso de remoção de um computador recebeu um ID vazio.");        
+            if (await NotExistsAsync(id_computer))
+                throw new EntityNotFoundException("Computador não encontrado para ser deletado.");
 
-            await _computerRepository.DeleteAsync(computer);
-
-            // Post-contract
-            if (await _computerRepository.ExistsAsync(computer))
-                throw new ApplicationLayerException("Error on deleting computer.");
+            await _computerRepository.DeleteAsync(id_computer);            
         } 
+
+        public async Task<bool> NotExistsAsync(Guid id_computer)
+        {
+            return !await _computerRepository.AlreadyExistsAsync(id_computer);
+        }
     }
 }

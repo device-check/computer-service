@@ -25,6 +25,18 @@ namespace infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public async Task<bool> AlreadyExistsAsync(string campusName)
+        {
+            return await _context.Campus
+                .AnyAsync(c => EF.Property<string>(c, "_campusName") == campusName);
+        }
+
+        public async Task<bool> AlreadyExistsAsync(Guid id)
+        {
+            return await _context.Campus
+                .AnyAsync(c => EF.Property<Guid>(c, "id_campus") == id);
+        }
+
         public async Task<int> CountAsync()
         {
             return await _context.Campus.CountAsync();

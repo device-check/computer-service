@@ -1,4 +1,5 @@
-﻿using application.Interfaces;
+﻿using application.Exceptions;
+using application.Interfaces;
 using domain.Entities;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 
@@ -17,9 +18,16 @@ namespace application.UseCases.RoomUseCases
         {
             // pre-contract
             if (room is null)
-                throw new ApplicationLayerException("Cannot delete a null room");
+                throw new ApplicationLayerException("O caso de uso de remover uma sala recebeu null como parâmetro.");
+            if (await NotExistsAsync(room.GetName()))
+                throw new EntityNotFoundException("Esta sala não foi encontrada para ser removida.");
 
             await _roomRepository.DeleteAsync(room);
+        }
+
+        public async Task<bool> NotExistsAsync(string roomName)
+        {
+            return !await _roomRepository.AlreadyExistsAsync(roomName);
         }
     }
 }

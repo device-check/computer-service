@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="ErrorHandling\" />
+    <Folder Include="Exceptions\" />
   </ItemGroup>
 
 </Project>

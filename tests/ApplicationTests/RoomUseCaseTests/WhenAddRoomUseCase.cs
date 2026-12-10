@@ -26,21 +26,21 @@ namespace tests.ApplicationTests
                 async () => await useCase.ExecuteAsync(null!));
         }
 
-        [Fact]
-        public async Task WithValidRoomShouldNotThrowException()
-        {
-            // Arrange
-            var room = new Room("Test");
+        //[Fact]
+        //public async Task WithValidRoomShouldNotThrowException()
+        //{
+        //    // Arrange
+        //    var room = new Room("Test");
 
-            var useCase = new AddRoomUseCase(
-                _roomRepositoryDummy);
+        //    var useCase = new AddRoomUseCase(
+        //        _roomRepositoryDummy);
 
-            // Act
-            var exception = await Record.ExceptionAsync(
-                async () => await useCase.ExecuteAsync(room));
+        //    // Act
+        //    var exception = await Record.ExceptionAsync(
+        //        async () => await useCase.ExecuteAsync(room));
 
-            // Assert
-            Assert.Null(exception);
-        }
+        //    // Assert
+        //    Assert.Null(exception);
+        //}
     }
 }

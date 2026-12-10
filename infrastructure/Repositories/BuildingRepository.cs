@@ -60,16 +60,12 @@ namespace infrastructure.Repositories
                 .FirstOrDefaultAsync(c => EF.Property<Guid>(c, "id_building") == id);
         }
 
-        public async Task UpdateAsync(Guid id, Building buildingModified)
+        public async Task UpdateAsync(Guid id, string name)
         {
             var oldBuilding = await _context.Building
-                .FirstOrDefaultAsync(b => EF.Property<Guid>(b, "id_building") == id);
+                .FirstAsync(b => EF.Property<Guid>(b, "id_building") == id);
 
-            //pre-contract
-            if (oldBuilding is null)
-                throw new InfrastructureLayerException("Cannot update a nonexistent building.");
-
-            oldBuilding.SetName(buildingModified.GetName());
+            oldBuilding.ApplyUpdate(name);
             
             await _context.SaveChangesAsync();
         }

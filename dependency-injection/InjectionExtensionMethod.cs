@@ -72,7 +72,8 @@ namespace dependency_injection
             serviceCollection.AddScoped<DeleteRoomUseCase>();
             serviceCollection.AddScoped<AddRoomUseCase>();
             serviceCollection.AddScoped<GetRoomUseCase>();          
-      
+            serviceCollection.AddScoped<UpdateRoomUseCase>();
+
             return serviceCollection;
         }
 

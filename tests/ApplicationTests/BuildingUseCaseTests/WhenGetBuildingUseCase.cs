@@ -1,4 +1,5 @@
-﻿using application.UseCases.BuildingUseCases;
+﻿using application.Exceptions;
+using application.UseCases.BuildingUseCases;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 using tests.Helpers;
 
@@ -22,7 +23,7 @@ namespace tests.ApplicationTests.BuildingUseCaseTests
             int pageSize = 10;
 
             // Act + Assert
-            await Assert.ThrowsAsync<ApplicationLayerException>(async () =>
+            await Assert.ThrowsAsync<InvalidInputException>(async () =>
             {
                 GetBuildingUseCase getBuildingUseCase = new(_buldingRepositoryStub);
                 await getBuildingUseCase.ExecuteAsync(page, pageSize);
@@ -38,7 +39,7 @@ namespace tests.ApplicationTests.BuildingUseCaseTests
             int page = 1;
 
             // Act + Assert
-            await Assert.ThrowsAsync<ApplicationLayerException>(async () =>
+            await Assert.ThrowsAsync<InvalidInputException>(async () =>
             {
                 GetBuildingUseCase getBuildingUseCase = new(_buldingRepositoryStub);
                 await getBuildingUseCase.ExecuteAsync(page, pageSize);

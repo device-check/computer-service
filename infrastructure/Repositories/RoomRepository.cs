@@ -31,6 +31,12 @@ namespace infrastructure.Repositories
                 .AnyAsync(r => EF.Property<string>(r, "_roomName") == roomName);
         }
 
+        public async Task<bool> AlreadyExistsAsync(Guid id)
+        {
+            return await _context.Room
+                .AnyAsync(r => EF.Property<Guid>(r, "id_room") == id);
+        }
+
         public async Task<int> CountAsync()
         {
             return await _context.Room.CountAsync();
@@ -62,6 +68,15 @@ namespace infrastructure.Repositories
             return await _context.Room
                     .AsNoTracking()
                     .FirstOrDefaultAsync(c => EF.Property<Guid>(c, "id_campus") == id);
+        }
+
+        public async Task UpdateAsync(Guid id, string? name)
+        {
+            var oldRoom = await _context.Room
+                .FirstAsync(r => EF.Property<Guid>(r, "id_room") == id);
+
+            oldRoom.ApplyUpdate(name);
+            await _context.SaveChangesAsync();
         }
     }
 }

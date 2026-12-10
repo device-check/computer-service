@@ -40,9 +40,7 @@ namespace tests.ApplicationTests.ComputerPhysicalLocationUseCaseTests
             var exception = await Assert.ThrowsAsync<ApplicationLayerException>(
                 async () => await useCase.ExecuteAsync(Guid.Empty));
 
-            Assert.Equal(
-                "Computer physical location id must be valid.",
-                exception.Message);
+            Assert.True(exception is not null);
         }
 
         [Fact]

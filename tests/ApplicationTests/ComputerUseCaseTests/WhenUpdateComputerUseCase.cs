@@ -4,6 +4,7 @@ using domain.Entities;
 using System.Net;
 using System.Net.NetworkInformation;
 using tests.Helpers;
+using application.Exceptions;
 
 namespace tests.ApplicationTests.ComputerUseCaseTests
 {
@@ -25,7 +26,7 @@ namespace tests.ApplicationTests.ComputerUseCaseTests
             Guid valid_computer_id = Guid.NewGuid();
 
             // Act + Assert
-            var exception = await Assert.ThrowsAsync<ApplicationLayerException>(
+            var exception = await Assert.ThrowsAsync<InvalidInputException>(
                 async () => await useCase.ExecuteAsync(valid_computer_id,
                     null,
                     null,

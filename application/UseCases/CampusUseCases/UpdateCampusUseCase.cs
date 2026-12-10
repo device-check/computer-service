@@ -12,19 +12,21 @@ namespace application.UseCases.CampusUseCases
         public UpdateCampusUseCase(ICampusRepository campusRepository)
         {
             _campusRepository = campusRepository;
-        }
+        }       
 
-        public async Task ExecuteAsync(Guid id, Campus campusModified)
+        public async Task ExecuteAsync(Guid id, string? name)
         {
             //pre-contract
             if (Guid.Empty == id)
                 throw new ApplicationLayerException("O caso de uso de atualizar um campus recebeu um ID vazio.");
-            if (campusModified is null)
-                throw new ApplicationLayerException("O caso de uso de atualizar um campus recebeu null como parâmetro.");
+            if (name is null)
+                throw new InvalidInputException("Não houve modificações para que aconteça uma atualização.");
             if (await NotExistsAsync(id))
                 throw new EntityNotFoundException("Este campus não foi encontrado para ser atualizado.");
 
-            await _campusRepository.UpdateAsync(id, campusModified);
+            await _campusRepository.UpdateAsync(
+                id, 
+                name);
         }
 
         public async Task<bool> NotExistsAsync(Guid id)

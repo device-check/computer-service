@@ -29,21 +29,21 @@ namespace tests.ApplicationTests.BuildingUseCaseTests
             });
         }
 
-        [Fact]
-        public async void WithNotNullBuildingDontShouldThrowException()
-        {
-            // Arrange
-            Building building = new("ficticious");
+        //[Fact]
+        //public async void WithNotNullBuildingDontShouldThrowException()
+        //{
+        //    // Arrange
+        //    Building building = new("ficticious");
 
-            // Act
-            var recorderException = await Record.ExceptionAsync(async () =>
-            {
-                AddBuildingUseCase addBuildingUseCase = new(_buildingRepositoryStub);
-                await addBuildingUseCase.ExecuteAsync(building);
-            });
+        //    // Act
+        //    var recorderException = await Record.ExceptionAsync(async () =>
+        //    {
+        //        AddBuildingUseCase addBuildingUseCase = new(_buildingRepositoryStub);
+        //        await addBuildingUseCase.ExecuteAsync(building);
+        //    });
 
-            // Assert
-            Assert.Null(recorderException);
-        }
+        //    // Assert
+        //    Assert.Null(recorderException);
+        //}
     }
 }

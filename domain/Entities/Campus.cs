@@ -38,5 +38,11 @@ namespace domain.Entities
             string campusNameUpperCase = campusName.Trim().ToUpper();
             _campusName = campusNameUpperCase;
         }
+
+        public void ApplyUpdate(string? name)
+        {
+            if (name is not null)
+                SetName(name);
+        }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using domain.Exceptions;
 using shared_kernel.Exceptions.DomainLayerExceptions;
+using System.Net;
+using System.Net.NetworkInformation;
 
 namespace domain.Entities
 {
@@ -38,6 +40,12 @@ namespace domain.Entities
             string buildingNameUpperCase = buildingName.Trim().ToUpper();
 
             _buildingName = buildingNameUpperCase;
+        }
+
+        public void ApplyUpdate(string? name)            
+        {
+            if (name is not null)
+                SetName(name);            
         }
     }
 }

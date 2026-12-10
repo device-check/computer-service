@@ -1,4 +1,5 @@
 ﻿using domain.Entities;
+using domain.Exceptions;
 using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace tests.DomainTests
@@ -36,7 +37,7 @@ namespace tests.DomainTests
             Guid idRoom = Guid.NewGuid();
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 ComputerPhysicalLocation location = new(
                     idCampus,
@@ -56,7 +57,7 @@ namespace tests.DomainTests
             Guid idRoom = Guid.NewGuid();
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 ComputerPhysicalLocation location = new(
                     idCampus,
@@ -76,7 +77,7 @@ namespace tests.DomainTests
             Guid idRoom = Guid.Empty;
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 ComputerPhysicalLocation location = new(
                     idCampus,

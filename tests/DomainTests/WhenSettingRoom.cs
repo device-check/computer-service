@@ -1,4 +1,5 @@
 ﻿using domain.Entities;
+using domain.Exceptions;
 using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace tests.DomainTests
@@ -13,7 +14,7 @@ namespace tests.DomainTests
             string invalidRoomName = null;
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Room room = new(invalidRoomName);
             });

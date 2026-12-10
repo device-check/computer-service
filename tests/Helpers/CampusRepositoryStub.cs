@@ -10,6 +10,16 @@ namespace tests.Helpers
             return Task.CompletedTask;
         }
 
+        public Task<bool> AlreadyExistsAsync(string campusName)
+        {
+            return Task.FromResult(true);
+        }
+
+        public Task<bool> AlreadyExistsAsync(Guid id)
+        {
+            return Task.FromResult(false);
+        }
+
         public async Task<int> CountAsync()
         {
             return 0;
@@ -33,6 +43,11 @@ namespace tests.Helpers
         public Task UpdateAsync(Guid id, Campus campusModified)
         {
             return Task.CompletedTask;
+        }
+
+        public Task UpdateAsync(Guid id, string name)
+        {
+            throw new NotImplementedException();
         }
     }
 }

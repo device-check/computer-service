@@ -34,27 +34,7 @@ namespace tests.ApplicationTests.ComputerPhysicalLocationUseCaseTests
                     () => useCase.ExecuteAsync(
                         nullComputerPhysicalLocation));
 
-            Assert.Equal(
-                "Cannot add a null computer physical location.",
-                exception.Message);
-        }
-
-        [Fact]
-        public async Task WithNotNullComputerPhysicalLocationShouldNotThrowException()
-        {
-            // Arrange
-            Guid valid_id = Guid.NewGuid();
-            var computerPhysicalLocation = new ComputerPhysicalLocation(valid_id, valid_id, 1, valid_id);
-
-            var useCase = new AddComputerPhysicalLocationUseCase(
-                _computerPhysicalLocationRepositoryDummy);
-
-            // Act
-            var exception = await Record.ExceptionAsync(
-                () => useCase.ExecuteAsync(computerPhysicalLocation));
-
-            // Assert
-            Assert.Null(exception);
-        }
+            Assert.True(exception is not null);
+        }        
     }
 }

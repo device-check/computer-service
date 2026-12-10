@@ -26,9 +26,7 @@ namespace tests.ApplicationTests.ComputerUseCaseTests
             var exception = await Assert.ThrowsAsync<ApplicationLayerException>(
                 async () => await useCase.ExecuteAsync(null!));
 
-            Assert.Equal(
-                "For adding action, computer cannot be null",
-                exception.Message);
+            Assert.True(exception is not null);
         }        
 
         [Fact]

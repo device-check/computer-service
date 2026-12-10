@@ -1,4 +1,5 @@
 ﻿using domain.Entities;
+using domain.Exceptions;
 using shared_kernel.Exceptions.DomainLayerExceptions;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -19,7 +20,7 @@ namespace tests.DomainTests
 
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Computer computer = new(
                     valid_foreign_key,
@@ -43,7 +44,7 @@ namespace tests.DomainTests
 
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Computer computer = new(
                     valid_foreign_key,
@@ -67,7 +68,7 @@ namespace tests.DomainTests
 
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Computer computer = new(
                     valid_foreign_key,

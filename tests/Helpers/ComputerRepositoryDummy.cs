@@ -55,5 +55,20 @@ namespace tests.Helpers
         {
             return Task.CompletedTask;
         }
+
+        public Task DeleteAsync(Guid id_computer)
+        {
+            return Task.CompletedTask;
+        }
+
+        public Task<bool> AlreadyExistsAsync(PhysicalAddress computerMacAddress)
+        {
+            return Task.FromResult(false);
+        }
+
+        public Task<bool> AlreadyExistsAsync(Guid id_computer)
+        {
+            return Task.FromResult(true);
+        }
     }
 }

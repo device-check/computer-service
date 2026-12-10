@@ -77,15 +77,12 @@ namespace infrastructure.Repositories
             c => EF.Property<Guid>(c, "id_campus") == id);
         }
 
-        public async Task UpdateAsync(Guid id, Campus campusModified)
+        public async Task UpdateAsync(Guid id, string? name)
         {
             var oldCampus = await _context.Campus
-                .FirstOrDefaultAsync(c => EF.Property<Guid>(c, "id_campus") == id);
+                !.FirstAsync(c => EF.Property<Guid>(c, "id_campus") == id);
 
-            if (oldCampus is null)
-                throw new InfrastructureLayerException("Cannot update a nonexistent campus.");
-
-            oldCampus.SetName(campusModified.GetName());
+            oldCampus.ApplyUpdate(name);
             await _context.SaveChangesAsync();
         }
     }

@@ -1,4 +1,5 @@
 ﻿using domain.Entities;
+using domain.Exceptions;
 using shared_kernel.Exceptions.DomainLayerExceptions;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -16,7 +17,7 @@ namespace tests.DomainTests
             Guid valid_id = Guid.NewGuid();
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Computer computer = new(
                     valid_id,

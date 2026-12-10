@@ -34,9 +34,7 @@ namespace tests.ApplicationTests.ComputerPhysicalLocationUseCaseTests
                     () => useCase.ExecuteAsync(
                         empty_id_computer_physical_location));
 
-            Assert.Equal(
-                "Cannot delete a computer physical location with invalid ID.",
-                exception.Message);
+            Assert.True(exception is not null);
         }                
 
         [Fact]

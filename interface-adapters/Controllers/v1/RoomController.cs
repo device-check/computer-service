@@ -19,13 +19,15 @@ namespace interface_adapters.Controllers.v1
         private readonly GetRoomUseCase _getRoomUseCase;
         private readonly DeleteRoomUseCase _deleteRoomUseCase;
         private readonly GetRoomCountUseCase _getRoomCountUseCase;
+        private readonly UpdateRoomUseCase _updateRoomUseCase;
 
-        public RoomController(AddRoomUseCase addRoomUseCase, GetRoomUseCase getRoomUseCase, DeleteRoomUseCase deleteRoomUseCase, GetRoomCountUseCase getRoomCountUseCase)
+        public RoomController(AddRoomUseCase addRoomUseCase, GetRoomUseCase getRoomUseCase, DeleteRoomUseCase deleteRoomUseCase, GetRoomCountUseCase getRoomCountUseCase, UpdateRoomUseCase updateRoomUseCase)
         {
             _addRoomUseCase = addRoomUseCase;
             _getRoomUseCase = getRoomUseCase;
             _deleteRoomUseCase = deleteRoomUseCase;
             _getRoomCountUseCase = getRoomCountUseCase;
+            _updateRoomUseCase = updateRoomUseCase;
         }
 
         [HttpGet]
@@ -115,6 +117,16 @@ namespace interface_adapters.Controllers.v1
                 return NotFound();
 
             await _deleteRoomUseCase.ExecuteAsync(room);
+
+            return NoContent();
+        }
+
+        [HttpPatch("{id:Guid}")]
+        public async Task<ActionResult> UpdateAsync(Guid id, RoomUpdateDto updateRoomDto)
+        {
+            await _updateRoomUseCase.ExecuteAsync(
+                id,
+                updateRoomDto.Name);
 
             return NoContent();
         }

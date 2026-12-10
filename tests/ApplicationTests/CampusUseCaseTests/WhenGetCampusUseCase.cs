@@ -1,4 +1,5 @@
-﻿using application.UseCases.CampusUseCases;
+﻿using application.Exceptions;
+using application.UseCases.CampusUseCases;
 using shared_kernel.Exceptions.ApplicationLayerExceptions;
 using tests.Helpers;
 
@@ -23,7 +24,7 @@ namespace tests.ApplicationTests.CampusUseCaseTests
             int pageSize = 10;
 
             // Act + Assert
-            await Assert.ThrowsAsync<ApplicationLayerException>(async() =>
+            await Assert.ThrowsAsync<InvalidInputException>(async() =>
             {
                 await getCampusUseCase.ExecuteAsync(page, pageSize);
             });
@@ -39,7 +40,7 @@ namespace tests.ApplicationTests.CampusUseCaseTests
             int page = 1;
 
             // Act + Assert
-            await Assert.ThrowsAsync<ApplicationLayerException>(async () =>
+            await Assert.ThrowsAsync<InvalidInputException>(async () =>
             {
                 await getCampusUseCase.ExecuteAsync(page, pageSize);
             });

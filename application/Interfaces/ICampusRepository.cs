@@ -10,7 +10,7 @@ namespace application.Interfaces
         Task<int> CountAsync();
         Task DeleteAsync(Campus campus);
         Task<List<Campus>> GetAsync(int page, int pageSize);
-        Task<Campus?> GetByIdAsync(Guid id);
-        Task UpdateAsync(Guid id, Campus campusModified);
+        Task<Campus?> GetByIdAsync(Guid id);        
+        Task UpdateAsync(Guid id, string name);
     }
 }

@@ -109,9 +109,10 @@ namespace interface_adapters.Controllers.v1
 
         [HttpPatch("{id:Guid}")]
         public async Task<ActionResult> UpdateAsync(Guid id, [FromBody] CampusUpdateDto campusUpdateDto)
-        {
-            var campusModified = new Campus(campusUpdateDto.Name);
-            await _updateCampusUseCase.ExecuteAsync(id, campusModified);
+        {            
+            await _updateCampusUseCase.ExecuteAsync(
+                id, 
+                campusUpdateDto.Name);
 
             return NoContent();
         }

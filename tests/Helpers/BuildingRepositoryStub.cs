@@ -20,6 +20,11 @@ namespace tests.Helpers
             return Task.FromResult(true);
         }
 
+        public Task<bool> AlreadyExistsAsync(Guid id)
+        {
+            return Task.FromResult(false);
+        }
+
         public async Task<int> CountAsync()
         {
             return 0;
@@ -38,9 +43,9 @@ namespace tests.Helpers
         public async Task<Building?> GetByIdAsync(Guid id)
         {
             return null;
-        }
+        }        
 
-        public Task UpdateAsync(Guid id, Building buildingModified)
+        public Task UpdateAsync(Guid id, string name)
         {
             return Task.CompletedTask;
         }

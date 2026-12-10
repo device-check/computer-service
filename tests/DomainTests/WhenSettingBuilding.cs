@@ -1,4 +1,6 @@
-﻿using domain.Entities;
+﻿using application.Exceptions;
+using domain.Entities;
+using domain.Exceptions;
 using shared_kernel.Exceptions.DomainLayerExceptions;
 
 namespace tests.DomainTests
@@ -12,7 +14,7 @@ namespace tests.DomainTests
             string invalidBuildingName = string.Empty;
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Building building = new(invalidBuildingName);
             });
@@ -25,7 +27,7 @@ namespace tests.DomainTests
             string invalidBuildingName = null;
 
             // Act + Assert
-            Assert.Throws<DomainLayerException>(() =>
+            Assert.Throws<BusinessRuleViolationException>(() =>
             {
                 Building building = new(invalidBuildingName);
             });

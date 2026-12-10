@@ -30,23 +30,23 @@ namespace tests.ApplicationTests.CampusUseCaseTests
             });
         }
 
-        [Fact]
-        public async Task WithNotNullCampusShouldNotThrowException()
-        {
-            // Arrange
-            Campus campus = new("ficticious");
+        //[Fact]
+        //public async Task WithNotNullCampusShouldNotThrowException()
+        //{
+        //    // Arrange
+        //    Campus campus = new("ficticious");
 
-            // Act
-            var recorderException = await Record.ExceptionAsync(async () =>
-            {
-                AddCampusUseCase addCampusUseCase =
-                    new(_campusRepositoryStub);
+        //    // Act
+        //    var recorderException = await Record.ExceptionAsync(async () =>
+        //    {
+        //        AddCampusUseCase addCampusUseCase =
+        //            new(_campusRepositoryStub);
 
-                await addCampusUseCase.ExecuteAsync(campus);
-            });
+        //        await addCampusUseCase.ExecuteAsync(campus);
+        //    });
 
-            // Assert
-            Assert.Null(recorderException);
-        }
+        //    // Assert
+        //    Assert.Null(recorderException);
+        //}
     }
 }

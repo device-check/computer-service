@@ -120,5 +120,11 @@ namespace infrastructure.Repositories
             return await _context.Computer
                 .AnyAsync(c => EF.Property<Guid>(c, "id_computer") == id_computer);
         }
+
+        public async Task<bool> AlreadyExistsAsync(IPAddress computerIpv4Address)
+        {
+            return await _context.Computer
+                .AnyAsync(c => EF.Property<IPAddress>(c, "_computerIpv4Address") == computerIpv4Address);
+        }
     }
 }

@@ -93,5 +93,17 @@ namespace domain.Entities
             if (id_room is not null)
                 SetIdRoom(id_room.Value);
         }
+
+        public override bool Equals(object? unknown)
+        {
+            if (unknown is not ComputerPhysicalLocation obj)
+                return false;
+
+            return
+                obj.id_campus == this.id_campus &&
+                obj.id_building == this.id_building &&
+                obj._floorNumber == this._floorNumber &&
+                obj.id_room == this.id_room;
+        }
     }
 }

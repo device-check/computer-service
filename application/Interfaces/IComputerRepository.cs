@@ -14,6 +14,7 @@ namespace application.Interfaces
 
         Task DeleteAsync(Guid id_computer);        
         Task<bool> AlreadyExistsAsync(PhysicalAddress computerMacAddress);
+        Task<bool> AlreadyExistsAsync(IPAddress computerIpv4Address);
         Task<int> CountAsync();
         Task UpdateAsync(Guid id, Guid? id_support, Guid? id_computer_physical_location, Guid? id_computer_type, Guid? id_computer_power_status, PhysicalAddress? computerMacAddress, IPAddress? computerIpv4Address);
         Task<bool> AlreadyExistsAsync(Guid id_computer);

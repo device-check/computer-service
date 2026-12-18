@@ -19,5 +19,10 @@ namespace tests.Helpers
         {
             return new List<ComputerType>();
         }
+
+        public async Task<ComputerType> GetByNameAsync(string byName)
+        {
+            return null;
+        }
     }
 }

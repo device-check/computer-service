@@ -1,4 +1,5 @@
-﻿using application.UseCases.ComputerUseCases;
+﻿using application.UseCases.ComputerTypeUseCases;
+using application.UseCases.ComputerUseCases;
 using Asp.Versioning;
 using domain.Entities;
 using interface_adapters.Dtos.Computer;
@@ -19,14 +20,18 @@ namespace interface_adapters.Controllers.v1
         private readonly AddComputerUseCase _addComputerUseCase;
         private readonly DeleteComputerUseCase _deleteComputerUseCase;
         private readonly UpdateComputerUseCase _updateComputerUseCase;
+        private readonly GetComputerTypeUseCase _getComputerTypeUseCase;
+        private readonly GetComputerPowerStatusUseCase _getComputerPowerStatusUseCase;
 
-        public ComputerController(GetComputerUseCase getComputerUseCase, AddComputerUseCase addComputerUseCase, DeleteComputerUseCase deleteComputerUseCase, GetComputerCountUseCase getComputerCountUseCase, UpdateComputerUseCase updateComputerUseCase)
+        public ComputerController(GetComputerUseCase getComputerUseCase, AddComputerUseCase addComputerUseCase, DeleteComputerUseCase deleteComputerUseCase, GetComputerCountUseCase getComputerCountUseCase, UpdateComputerUseCase updateComputerUseCase, GetComputerTypeUseCase getComputerTypeUseCase, GetComputerPowerStatusUseCase getComputerPowerStatusUseCase)
         {
             _getComputerUseCase = getComputerUseCase;
             _addComputerUseCase = addComputerUseCase;
             _deleteComputerUseCase = deleteComputerUseCase;
             _getComputerCountUseCase = getComputerCountUseCase;
             _updateComputerUseCase = updateComputerUseCase;
+            _getComputerTypeUseCase = getComputerTypeUseCase;
+            _getComputerPowerStatusUseCase = getComputerPowerStatusUseCase;
         }
 
         [HttpGet]
@@ -131,11 +136,15 @@ namespace interface_adapters.Controllers.v1
         [HttpPost]
         public async Task<ActionResult> AddAsync([FromBody] ComputerCreateDto computerCreateDto)
         {
+            ComputerType computerType = await _getComputerTypeUseCase.ExecuteAsync("IDENTIFICANDO");
+            ComputerPowerStatus computerPowerStatus = await _getComputerPowerStatusUseCase.ExecuteAsync("IDENTIFICANDO");
+
+
             var computer = new Computer(
-                computerCreateDto.IdComputerType,
-                computerCreateDto.IdSupport,
+                computerType.GetId(),
+                computerPowerStatus.GetId(), //IMPROVISADO!!
                 computerCreateDto.IdComputerPhysicalLocation,
-                computerCreateDto.IdComputerPowerStatus,
+                computerPowerStatus.GetId(),
                 PhysicalAddress.Parse(computerCreateDto.ComputerMacAddress),
                 IPAddress.Parse(computerCreateDto.ComputerIpv4Address)
                 );
@@ -161,10 +170,10 @@ namespace interface_adapters.Controllers.v1
 
             await _updateComputerUseCase.ExecuteAsync(
                 id: id,
-                id_support: computerUpdateDto.IdSupport,
+                id_support: id, //IMPROVISADO!!
                 id_computer_physical_location: computerUpdateDto.IdComputerPhysicalLocation,
-                id_computer_type: computerUpdateDto.IdComputerType,
-                id_computer_power_status: computerUpdateDto.IdComputerPowerStatus,
+                id_computer_type: null,
+                id_computer_power_status: null,
                 computerMacAddress: computerMacAddress,
                 computerIpv4Address: computerIpv4Address);
 

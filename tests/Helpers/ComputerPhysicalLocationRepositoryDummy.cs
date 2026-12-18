@@ -11,7 +11,7 @@ namespace tests.Helpers
             return Task.CompletedTask;
         }
 
-        public Task<bool> AlreadyExistsAsync(Guid id_campus, Guid id_building, int floorNumber, Guid id_room)
+        public Task<bool> AlreadyExistsAsync(ComputerPhysicalLocation computerPhysicalLocation)
         {
             return Task.FromResult(false);
         }

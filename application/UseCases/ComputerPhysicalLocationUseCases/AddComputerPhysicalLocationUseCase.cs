@@ -19,23 +19,15 @@ namespace application.UseCases.ComputerPhysicalLocationUseCases
             // pre-contract
             if (computerPhysicalLocation is null)
                 throw new ApplicationLayerException("O caso de uso de adicionar uma localização física recebeu null como parâmetro.");
-            if (await AlreadyExists(
-                computerPhysicalLocation.GetCampus().GetId(),
-                computerPhysicalLocation.GetBuilding().GetId(),
-                computerPhysicalLocation.GetFloor(),
-                computerPhysicalLocation.GetRoom().GetId()))
+            if (await AlreadyExists(computerPhysicalLocation))
                 throw new DuplicateEntityException("Esta localização já existe.");
 
             await _computerPhysicalLocationRepository.AddAsync(computerPhysicalLocation);
         }
 
-        public async Task<bool> AlreadyExists(
-            Guid id_campus,
-            Guid id_building, 
-            int floorNumber, 
-            Guid id_room)
+        public async Task<bool> AlreadyExists(ComputerPhysicalLocation computerPhysicalLocation)
         {
-            return await _computerPhysicalLocationRepository.AlreadyExistsAsync(id_campus, id_building, floorNumber, id_room);
+            return await _computerPhysicalLocationRepository.AlreadyExistsAsync(computerPhysicalLocation);
         }
     }
 }

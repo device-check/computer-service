@@ -34,5 +34,10 @@ namespace infrastructure.Repositories
 
             return computerTypes;
         }
+
+        public async Task<ComputerType?> GetByNameAsync(string byName)
+        {
+            return await _context.ComputerType.FirstOrDefaultAsync(ct => EF.Property<string>(ct, "_computerTypeName") == byName);
+        }
     }
 }

@@ -9,6 +9,7 @@ using Asp.Versioning;
 using dependency_injection.ErrorHandling;
 using infrastructure.Data;
 using infrastructure.Repositories;
+using interface_adapters.Controllers.v1;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -47,7 +48,9 @@ namespace dependency_injection
             serviceCollection.AddScoped<AddComputerPhysicalLocationUseCase>();
             serviceCollection.AddScoped<GetComputerPhysicalLocationUseCase>();
             serviceCollection.AddScoped<UpdateComputerPhysicalLocationUseCase>();
-            
+
+            // ComputerPowerStatus Use Cases
+            serviceCollection.AddScoped<GetComputerPowerStatusUseCase>();
 
             // Campus Use Cases
             serviceCollection.AddScoped<GetCampusCountUseCase>();
@@ -91,6 +94,9 @@ namespace dependency_injection
 
             // ComputerPhysicalLocation Repository
             serviceCollection.AddScoped<IComputerPhysicalLocationRepository, ComputerPhysicalLocationRepository>();
+
+            // ComputerPowerStatus Repository
+            serviceCollection.AddScoped<IComputerPowerStatusRepository, ComputerPowerStatusRepository>();
 
             // ComputerType Repository
             serviceCollection.AddScoped<IComputerTypeRepository, ComputerTypeRepository>();

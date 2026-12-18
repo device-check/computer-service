@@ -11,14 +11,10 @@ namespace interface_adapters.Dtos.Computer
         
         [StringLength(maximumLength: 15, MinimumLength = 11, ErrorMessage = "Minimum length is 11 and maximum length is 15.")]
         [RegularExpression(@"^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$", ErrorMessage = "Invalid IPv4 address.")]
-        public string? ComputerIpv4Address { get; set; }
+        public string? ComputerIpv4Address { get; set; }   
+              
         
-        public Guid? IdComputerPowerStatus { get; set; }
-        
-        public Guid? IdComputerType { get; set; }
-        
-        public Guid? IdComputerPhysicalLocation { get; set; }
-        
-        public Guid? IdSupport { get; set; }
+        public Guid? IdComputerPhysicalLocation { get; set; }       
+
     }
 }

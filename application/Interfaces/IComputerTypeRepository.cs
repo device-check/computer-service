@@ -6,5 +6,6 @@ namespace application.Interfaces
     {
         Task<int> CountAsync();
         Task<List<ComputerType>> GetAsync(int page, int pageSize);
+        Task<ComputerType?> GetByNameAsync(string byName);
     }
 }

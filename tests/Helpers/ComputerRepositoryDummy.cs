@@ -70,5 +70,10 @@ namespace tests.Helpers
         {
             return Task.FromResult(true);
         }
+
+        public Task<bool> AlreadyExistsAsync(IPAddress computerIpv4Address)
+        {
+            return Task.FromResult(true);
+        }
     }
 }

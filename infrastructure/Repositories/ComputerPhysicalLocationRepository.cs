@@ -27,15 +27,10 @@ namespace infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> AlreadyExistsAsync(Guid id_campus, Guid id_building, int floorNumber, Guid id_room)
+        public async Task<bool> AlreadyExistsAsync(ComputerPhysicalLocation computerPhysicalLocation)
         {
-            return await _context.Campus
-                .AnyAsync(c =>                
-                    EF.Property<Guid>(c, "id_campus") == id_campus &&
-                    EF.Property<Guid>(c, "id_building") == id_building &&
-                    EF.Property<int>(c, "_floorNumber") == floorNumber &&
-                    EF.Property<Guid>(c, "id_room") == id_room
-                );
+            return await _context.ComputerPhysicalLocation
+                .AnyAsync(c => c.Equals(computerPhysicalLocation));
         }
 
         public async Task<bool> AlreadyExistsAsync(Guid id_computer_physical_location)
